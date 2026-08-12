@@ -1,0 +1,108 @@
+@model IEnumerable<RentACarApp.Models.Car>
+@{
+    ViewData["Title"] = "Araç Filomuz";
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4 mt-2">
+    <div>
+        <h2 class="fw-bold text-dark m-0">Geniş Araç Filomuz</h2>
+        <p class="text-muted m-0 mt-2">İhtiyacınıza uygun olan ekonomik, konforlu veya ticari aracı seçin ve hemen kiralayın.</p>
+    </div>
+</div>
+
+<div class="card-corporate p-4 mb-4 shadow-sm">
+    <form method="get" asp-action="Index" class="row g-3 align-items-end">
+        @if (ViewBag.StartDate != null && ViewBag.EndDate != null)
+        {
+            <div class="col-12 mb-2">
+                <div class="alert alert-info py-2 m-0 d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-calendar-check"></i> <strong>@ViewBag.StartDate</strong> ile <strong>@ViewBag.EndDate</strong> tarihleri arasındaki müsait araçlar listeleniyor.</span>
+                </div>
+            </div>
+        }
+        
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Alış Tarihi</label>
+            <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" min="@DateTime.Now.ToString("yyyy-MM-dd")">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Teslim Tarihi</label>
+            <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Kategori</label>
+            <select name="categoryId" class="form-select">
+                <option value="">Tümü</option>
+                @if(ViewBag.Categories != null)
+                {
+                    foreach(var cat in (IEnumerable<RentACarApp.Models.Category>)ViewBag.Categories)
+                    {
+                        if(Context.Request.Query["categoryId"] == cat.Id.ToString()) {
+                            <option value="@cat.Id" selected>@cat.Name</option>
+                        } else {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Yakıt Türü</label>
+            <select name="fuelType" class="form-select">
+                <option value="">Tümü</option>
+                <!option value="Benzin" @(Context.Request.Query["fuelType"] == "Benzin" ? "selected" : "")>Benzin</!option>
+                <!option value="Dizel" @(Context.Request.Query["fuelType"] == "Dizel" ? "selected" : "")>Dizel</!option>
+                <!option value="Hibrit" @(Context.Request.Query["fuelType"] == "Hibrit" ? "selected" : "")>Hibrit</!option>
+                <!option value="Elektrik" @(Context.Request.Query["fuelType"] == "Elektrik" ? "selected" : "")>Elektrik</!option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Vites</label>
+            <select name="transmission" class="form-select">
+                <option value="">Tümü</option>
+                <!option value="Otomatik" @(Context.Request.Query["transmission"] == "Otomatik" ? "selected" : "")>Otomatik</!option>
+                <!option value="Manuel" @(Context.Request.Query["transmission"] == "Manuel" ? "selected" : "")>Manuel</!option>
+                <!option value="Yarı Otomatik" @(Context.Request.Query["transmission"] == "Yarı Otomatik" ? "selected" : "")>Yarı Otomatik</!option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="bi bi-search"></i> Araçları Bul</button>
+            <a asp-action="Index" class="btn btn-outline-secondary px-3" title="Filtreleri Temizle"><i class="bi bi-x-lg"></i></a>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4 mb-5">
+    @if(!Model.Any()) {
+        <div class="col-12 text-center text-muted mt-5 mb-5 pb-5">
+            <i class="bi bi-info-circle display-1 text-secondary"></i>
+            <h4 class="mt-4 fw-bold">Şu an listelenecek araç bulunmuyor.</h4>
+            <p>Lütfen daha sonra tekrar kontrol edin.</p>
+        </div>
+    }
+    @foreach(var car in Model)
+    {
+        <div class="col-md-4 col-lg-3">
+            <div class="card-corporate h-100">
+                <img src="@(string.IsNullOrEmpty(car.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" : car.ImageUrl)" alt="@car.Brand @car.Model">
+                <div class="p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-light text-dark border px-2 py-1">@(car.Category?.Name ?? "Standart")</span>
+                        <span class="text-primary fw-bold fs-5">₺@car.DailyPrice.ToString("N0") <small class="text-muted fs-6">/gün</small></span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">@car.Brand @car.Model</h5>
+                    
+                    <div class="d-flex gap-2 mt-3">
+                        <a asp-controller="Car" asp-action="Details" asp-route-id="@car.Id" asp-route-startDate="@ViewBag.StartDate" asp-route-endDate="@ViewBag.EndDate" class="btn btn-outline-secondary w-50">
+                            Detaylar
+                        </a>
+                        <a asp-controller="Rental" asp-action="Create" asp-route-carId="@car.Id" asp-route-startDate="@ViewBag.StartDate" asp-route-endDate="@ViewBag.EndDate" class="btn btn-corporate w-50 @(car.IsAvailable ? "" : "disabled")">
+                            @(car.IsAvailable ? "Kirala" : "Dolu")
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

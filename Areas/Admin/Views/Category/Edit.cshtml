@@ -1,0 +1,33 @@
+@model RentACarApp.Models.Category
+@{
+    ViewData["Title"] = "Kategoriyi Düzenle";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-pencil-square text-primary me-2"></i> Kategoriyi Düzenle</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri Dön</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card-corporate p-4 shadow-sm border-0">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Kategori Adı</label>
+                    <input asp-for="Name" class="form-control form-control-lg" required />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-corporate py-3 fw-bold">Değişiklikleri Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

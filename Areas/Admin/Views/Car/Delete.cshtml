@@ -1,0 +1,33 @@
+@model RentACarApp.Models.Car
+@{
+    ViewData["Title"] = "Araç Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card-corporate border-danger p-5 text-center">
+            <i class="bi bi-exclamation-triangle-fill text-danger display-1 mb-3 d-block"></i>
+            <h2 class="fw-bold text-danger mb-3">Bu Aracı Silmek İstediğinize Emin Misiniz?</h2>
+            <p class="text-muted mb-4 fs-5"><strong>@Model.Brand @Model.Model</strong> (Plaka: @Model.LicensePlate) aracı sistemden tamamen silinecektir. Bu işlem geri alınamaz!</p>
+            
+            <div class="card mb-4 bg-light text-start p-3 border-0">
+                <div class="d-flex align-items-center">
+                    <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=150&q=80" : Model.ImageUrl)" alt="Araç" class="rounded me-4" style="width:120px; height:80px; object-fit:cover;">
+                    <div>
+                        <h5 class="fw-bold mb-1">@Model.Brand @Model.Model</h5>
+                        <p class="mb-0 text-muted">Kategori: @Model.Category?.Name | Yıl: @Model.Year</p>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <button type="submit" class="btn btn-danger btn-lg px-5 fw-bold"><i class="bi bi-trash-fill me-2"></i> Evet, Sil!</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5 fw-bold">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

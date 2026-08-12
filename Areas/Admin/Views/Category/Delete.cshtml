@@ -1,0 +1,29 @@
+@model RentACarApp.Models.Category
+@{
+    ViewData["Title"] = "Kategori Sil";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle me-2"></i> Kategori Sil</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> İptal ve Geri Dön</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card-corporate p-4 shadow-sm border-0 border-top border-danger border-4">
+            <h4 class="mb-3">Silmek istediğinize emin misiniz?</h4>
+            <p class="text-muted"><strong>@Model.Name</strong> kategorisini silmek üzeresiniz. Bu işlem geri alınamaz.</p>
+            
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Evet, Kalıcı Olarak Sil</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

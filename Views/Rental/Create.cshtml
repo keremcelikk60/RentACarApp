@@ -1,0 +1,104 @@
+@model RentACarApp.Models.Rental
+@{
+    ViewData["Title"] = "Araç Kirala";
+    var car = ViewBag.Car as RentACarApp.Models.Car;
+}
+
+<div class="row mt-4 mb-5">
+    <div class="col-md-5">
+        <div class="card-corporate mb-4 border-0 shadow-lg">
+            <img src="@(string.IsNullOrEmpty(car.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" : car.ImageUrl)" class="img-fluid" style="height:300px; border-radius:12px 12px 0 0;" alt="@car.Brand @car.Model">
+            <div class="p-4 bg-white" style="border-radius: 0 0 12px 12px;">
+                <span class="badge bg-primary px-3 py-2 fs-6 mb-3">@car.Category?.Name</span>
+                <h3 class="fw-bold mb-0">@car.Brand @car.Model</h3>
+                <p class="text-muted mt-2"><i class="bi bi-calendar3"></i> Model Yılı: @car.Year</p>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-secondary fw-bold">Günlük Kiralama Bedeli:</span>
+                    <span class="fs-4 text-primary fw-bold" id="dailyPrice" data-price="@car.DailyPrice">₺@car.DailyPrice.ToString("N0")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card-corporate border-0 shadow-sm h-100 bg-white p-5">
+            <h2 class="fw-bold text-dark mb-4"><i class="bi bi-key text-primary me-2"></i> Kiralama Detayları</h2>
+            
+            @if (!User.Identity.IsAuthenticated)
+            {
+                <div class="alert alert-warning border-warning">
+                    <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                    Devam etmek için üye girişi yapmanız gerekmektedir. Formu doldurduğunuzda giriş sayfasına yönlendirileceksiniz.
+                </div>
+            }
+
+            <form asp-action="Create">
+                <input type="hidden" asp-for="CarId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="StartDate" class="form-label fw-bold">Alış Tarihi</label>
+                        <input asp-for="StartDate" class="form-control form-control-lg" type="date" id="startDate" required min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="EndDate" class="form-label fw-bold">Teslim Tarihi</label>
+                        <input asp-for="EndDate" class="form-control form-control-lg" type="date" id="endDate" required min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="bg-light p-4 rounded-3 mb-4 border text-center">
+                    <p class="text-muted mb-1 fw-bold text-uppercase">Tahmini Toplam Tutar</p>
+                    <h1 class="display-5 text-primary fw-bold mb-0" id="totalPriceDisplay">₺@car.DailyPrice.ToString("N0")</h1>
+                    <p class="small text-muted mt-2" id="daysCountDisplay">1 Günlük Kiralama</p>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-corporate btn-lg fw-bold py-3">
+                        <i class="bi bi-check-circle-fill me-2"></i> Rezervasyonu Onayla
+                    </button>
+                    <a asp-controller="Car" asp-action="Index" class="btn btn-light border py-2">İptal Et</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const startDateInput = document.getElementById("startDate");
+            const endDateInput = document.getElementById("endDate");
+            const totalPriceDisplay = document.getElementById("totalPriceDisplay");
+            const daysCountDisplay = document.getElementById("daysCountDisplay");
+            const dailyPrice = parseFloat(document.getElementById("dailyPrice").getAttribute("data-price"));
+
+            function calculatePrice() {
+                const start = new Date(startDateInput.value);
+                const end = new Date(endDateInput.value);
+                
+                if (start && end && end > start) {
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    const total = diffDays * dailyPrice;
+                    
+                    totalPriceDisplay.innerHTML = "₺" + total.toLocaleString("tr-TR");
+                    daysCountDisplay.innerHTML = diffDays + " Günlük Kiralama";
+                } else {
+                    totalPriceDisplay.innerHTML = "₺0";
+                    daysCountDisplay.innerHTML = "Lütfen geçerli tarihler seçin";
+                }
+            }
+
+            startDateInput.addEventListener("change", calculatePrice);
+            endDateInput.addEventListener("change", calculatePrice);
+            
+            // Initial calculation
+            calculatePrice();
+        });
+    </script>
+}

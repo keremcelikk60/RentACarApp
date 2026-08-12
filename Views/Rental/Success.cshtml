@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Rezervasyon Başarılı";
+}
+
+<div class="container text-center py-5 mt-5">
+    <div class="card-corporate p-5 mx-auto border-0 shadow-lg" style="max-width: 600px;">
+        <i class="bi bi-check-circle-fill text-success display-1 mb-4 d-block"></i>
+        <h2 class="fw-bold mb-3">Rezervasyonunuz Onaylandı!</h2>
+        <p class="text-muted fs-5 mb-5">Araç kiralama işleminiz başarıyla sisteme kaydedildi. Ofisimizde aracı teslim alırken gerekli belgeleri yanınızda bulundurmayı unutmayın.</p>
+        
+        <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-corporate btn-lg px-4">Ana Sayfaya Dön</a>
+            <a asp-controller="Car" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">Araçları İncele</a>
+        </div>
+    </div>
+</div>

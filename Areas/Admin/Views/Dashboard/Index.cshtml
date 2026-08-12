@@ -1,0 +1,103 @@
+@model IEnumerable<RentACarApp.Models.Rental>
+@{
+    ViewData["Title"] = "Kontrol Merkezi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="fw-bold text-dark">Kontrol Merkezi (Dashboard)</h2>
+    <span class="text-muted"><i class="bi bi-clock"></i> Son Güncelleme: @DateTime.Now.ToString("dd.MM.yyyy HH:mm")</span>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="bg-white bg-opacity-25 rounded-circle p-3 me-4">
+                    <i class="bi bi-car-front-fill fs-1"></i>
+                </div>
+                <div>
+                    <h5 class="card-title text-uppercase fw-bold mb-1 opacity-75">Toplam Araç</h5>
+                    <h2 class="display-5 fw-bold mb-0">@ViewBag.TotalCars</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="bg-white bg-opacity-25 rounded-circle p-3 me-4">
+                    <i class="bi bi-calendar-check-fill fs-1"></i>
+                </div>
+                <div>
+                    <h5 class="card-title text-uppercase fw-bold mb-1 opacity-75">Müsait Araçlar</h5>
+                    <h2 class="display-5 fw-bold mb-0">@ViewBag.AvailableCars</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-white bg-info shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="bg-white bg-opacity-25 rounded-circle p-3 me-4">
+                    <i class="bi bi-clock-fill fs-1"></i>
+                </div>
+                <div>
+                    <h5 class="card-title text-uppercase fw-bold mb-1 opacity-75">Bekleyen Rezervasyonlar</h5>
+                    <h2 class="display-5 fw-bold mb-0">@ViewBag.PendingRentals</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0"><i class="bi bi-list-check text-primary me-2"></i> Son Rezervasyon Talepleri</h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Müşteri</th>
+                        <th>Araç</th>
+                        <th>Alış Tarihi</th>
+                        <th>Tutar</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if(!Model.Any()) {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">Henüz kayıtlı bir kiralama işlemi bulunmuyor.</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                <div class="fw-bold">@item.Customer.FirstName @item.Customer.LastName</div>
+                            </td>
+                            <td>
+                                <div>@item.Car.Brand @item.Car.Model</div>
+                                <small class="text-muted">@item.Car.LicensePlate</small>
+                            </td>
+                            <td>@item.StartDate.ToString("dd MMM yyyy")</td>
+                            <td class="fw-bold text-success">₺@item.TotalPrice.ToString("N0")</td>
+                            <td>
+                                @if(item.StartDate > DateTime.Now) {
+                                    <span class="badge bg-info">Yaklaşan</span>
+                                } else if (item.EndDate < DateTime.Now) {
+                                    <span class="badge bg-secondary">Tamamlandı</span>
+                                } else {
+                                    <span class="badge bg-success">Devam Ediyor</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

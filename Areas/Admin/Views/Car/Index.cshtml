@@ -1,0 +1,55 @@
+@model IEnumerable<RentACarApp.Models.Car>
+@{
+    ViewData["Title"] = "Araç Filosu";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-car-front-fill text-primary me-2"></i> Araç Yönetimi</h2>
+    <a asp-action="Create" class="btn btn-corporate fw-bold">
+        <i class="bi bi-plus-lg"></i> Yeni Araç Ekle
+    </a>
+</div>
+
+<div class="card-corporate p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Görsel</th>
+                    <th>Marka/Model</th>
+                    <th>Kategori</th>
+                    <th>Yıl</th>
+                    <th>Plaka</th>
+                    <th>Günlük Fiyat</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=150&q=80" : item.ImageUrl)" alt="Araç Görseli" style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px;">
+                        </td>
+                        <td class="fw-bold">@item.Brand @item.Model</td>
+                        <td><span class="badge bg-secondary">@item.Category?.Name</span></td>
+                        <td>@item.Year</td>
+                        <td><span class="border px-2 py-1 rounded bg-light text-dark fw-bold" style="font-family: monospace;">@item.LicensePlate</span></td>
+                        <td class="text-primary fw-bold">₺@item.DailyPrice.ToString("N0")</td>
+                        <td>
+                            @if(item.IsAvailable) {
+                                <span class="badge bg-success">Müsait</span>
+                            } else {
+                                <span class="badge bg-danger">Kirada</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

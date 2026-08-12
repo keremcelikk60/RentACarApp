@@ -1,0 +1,45 @@
+@model RentACarApp.Models.ContactMessage
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-envelope-open text-primary me-2"></i> Mesaj Detayı</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Gelen Kutusu'na Dön</a>
+</div>
+
+<div class="card-corporate p-4 shadow-sm border-0">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h5 class="text-muted mb-1">Gönderen</h5>
+            <p class="fw-bold fs-5 mb-0">@Model.FullName</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <h5 class="text-muted mb-1">Tarih</h5>
+            <p class="fw-bold fs-5 mb-0">@Model.CreatedAt.ToString("dd MMM yyyy HH:mm")</p>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="text-muted mb-1">E-posta</h5>
+            <p class="fw-bold fs-5 mb-0"><a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a></p>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="mb-4">
+        <h5 class="text-muted mb-3">Mesaj İçeriği</h5>
+        <div class="bg-light p-4 rounded" style="white-space: pre-wrap; font-size: 1.1rem; line-height: 1.6;">@Model.Message</div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <a href="mailto:@Model.Email" class="btn btn-primary"><i class="bi bi-reply"></i> Yanıtla (E-posta)</a>
+        
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Bu mesajı silmek istediğinize emin misiniz?');">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Mesajı Sil</button>
+        </form>
+    </div>
+</div>

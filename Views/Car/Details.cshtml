@@ -1,0 +1,84 @@
+@model RentACarApp.Models.Car
+
+@{
+    ViewData["Title"] = "Araç Detayları";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Tüm Araçlara Dön</a>
+    </div>
+
+    <div class="card-corporate p-4 shadow-lg border-0 mb-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <img src="@Model.ImageUrl" class="rounded-4 shadow-sm" alt="@Model.Brand @Model.Model" style="width: 100%; height: 450px; object-fit: cover;">
+            </div>
+            <div class="col-lg-5">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2">@Model.Category?.Name</span>
+                        <h1 class="fw-bold display-5 text-dark mb-0">@Model.Brand @Model.Model</h1>
+                    </div>
+                </div>
+                
+                <h2 class="text-primary fw-bold mb-4">₺@Model.DailyPrice.ToString("N0") <span class="fs-6 text-muted fw-normal">/ Gün</span></h2>
+                
+                <p class="text-muted mb-4 lead">Bu @Model.Brand @Model.Model aracı ile konforlu ve güvenli bir yolculuk deneyimi yaşayın. Modern donanımı ve güçlü motoruyla tüm beklentilerinizi karşılamaya hazır.</p>
+
+                <div class="row g-3 mb-5">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3">
+                            <i class="bi bi-calendar-date fs-3 text-secondary me-3"></i>
+                            <div>
+                                <small class="text-muted d-block">Model Yılı</small>
+                                <span class="fw-bold">@Model.Year</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3">
+                            <i class="bi bi-gear-wide-connected fs-3 text-secondary me-3"></i>
+                            <div>
+                                <small class="text-muted d-block">Vites</small>
+                                <span class="fw-bold">@Model.Transmission</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3">
+                            <i class="bi bi-fuel-pump fs-3 text-secondary me-3"></i>
+                            <div>
+                                <small class="text-muted d-block">Yakıt Türü</small>
+                                <span class="fw-bold">@Model.FuelType</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3">
+                            <i class="bi bi-people fs-3 text-secondary me-3"></i>
+                            <div>
+                                <small class="text-muted d-block">Kapasite</small>
+                                <span class="fw-bold">5 Yetişkin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.IsAvailable)
+                {
+                    <a asp-controller="Rental" asp-action="Create" asp-route-carId="@Model.Id" asp-route-startDate="@ViewBag.StartDate" asp-route-endDate="@ViewBag.EndDate" class="btn btn-corporate btn-lg w-100 py-3 fw-bold fs-5 shadow-sm">
+                        <i class="bi bi-key-fill me-2"></i> Hemen Kirala
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary btn-lg w-100 py-3 fw-bold" disabled>
+                        <i class="bi bi-lock-fill me-2"></i> Şu An Müsait Değil
+                    </button>
+                    <small class="text-danger d-block text-center mt-2">Bu araç başka bir müşterimiz tarafından kiralanmıştır.</small>
+                }
+            </div>
+        </div>
+    </div>
+</div>

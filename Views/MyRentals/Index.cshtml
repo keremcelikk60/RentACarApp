@@ -1,0 +1,75 @@
+@model IEnumerable<RentACarApp.Models.Rental>
+@{
+    ViewData["Title"] = "Kiraladıklarım";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-car-front text-primary me-2"></i> Kiraladıklarım</h2>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary"><i class="bi bi-plus-lg"></i> Yeni Araç Kirala</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info shadow-sm rounded-4 p-4 text-center">
+            <i class="bi bi-info-circle display-4 text-primary mb-3"></i>
+            <h4>Henüz hiç araç kiralamadınız.</h4>
+            <p class="text-muted">Geniş araç filomuzdan size en uygun aracı seçerek hemen kiralayabilirsiniz.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-corporate mt-2">Araçlara Göz At</a>
+        </div>
+    }
+    else
+    {
+        <div class="card-corporate shadow-sm p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Araç</th>
+                            <th>Plaka</th>
+                            <th>Kiralama Tarihleri</th>
+                            <th>Toplam Tutar</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="@item.Car.ImageUrl" alt="@item.Car.Brand" class="rounded me-3" style="width: 60px; height: 40px; object-fit: cover;">
+                                        <div class="fw-bold">@item.Car.Brand @item.Car.Model</div>
+                                    </div>
+                                </td>
+                                <td><span class="border px-2 py-1 rounded bg-light text-dark fw-bold" style="font-family: monospace;">@item.Car.LicensePlate</span></td>
+                                <td>
+                                    <div><i class="bi bi-calendar-check text-success"></i> @item.StartDate.ToString("dd MMM yyyy")</div>
+                                    <div><i class="bi bi-calendar-x text-danger"></i> @item.EndDate.ToString("dd MMM yyyy")</div>
+                                </td>
+                                <td class="fw-bold text-primary">₺@item.TotalPrice.ToString("N0")</td>
+                                <td>
+                                    @switch (item.Status)
+                                    {
+                                        case RentACarApp.Models.RentalStatus.Pending:
+                                            <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Bekliyor</span>
+                                            break;
+                                        case RentACarApp.Models.RentalStatus.Approved:
+                                            <span class="badge bg-success"><i class="bi bi-check-circle"></i> Onaylandı</span>
+                                            break;
+                                        case RentACarApp.Models.RentalStatus.Rejected:
+                                            <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Reddedildi</span>
+                                            break;
+                                        case RentACarApp.Models.RentalStatus.Completed:
+                                            <span class="badge bg-secondary"><i class="bi bi-flag"></i> Tamamlandı</span>
+                                            break;
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

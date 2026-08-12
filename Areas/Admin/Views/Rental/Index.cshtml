@@ -1,0 +1,81 @@
+@model IEnumerable<RentACarApp.Models.Rental>
+@{
+    ViewData["Title"] = "Kiralama (Rezervasyon) Takibi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-calendar-check-fill text-primary me-2"></i> Rezervasyon Listesi</h2>
+</div>
+
+<div class="card-corporate p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Araç</th>
+                    <th>Alış Tarihi</th>
+                    <th>Teslim Tarihi</th>
+                    <th>Toplam Tutar</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if(!Model.Any()) {
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">Henüz hiç rezervasyon yapılmamış.</td>
+                    </tr>
+                }
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-person-circle fs-3 text-secondary me-2"></i>
+                                <div>
+                                    <div class="fw-bold">@item.Customer.FirstName @item.Customer.LastName</div>
+                                    <small class="text-muted">ID: @item.CustomerId</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark">@item.Car.Brand @item.Car.Model</div>
+                            <small class="text-muted border px-1 rounded" style="font-family:monospace;">@item.Car.LicensePlate</small>
+                        </td>
+                        <td><span class="badge bg-light text-dark border"><i class="bi bi-calendar3"></i> @item.StartDate.ToString("dd MMM yyyy")</span></td>
+                        <td><span class="badge bg-light text-dark border"><i class="bi bi-calendar3"></i> @item.EndDate.ToString("dd MMM yyyy")</span></td>
+                        <td class="text-primary fw-bold">₺@item.TotalPrice.ToString("N0")</td>
+                        <td>
+                            @switch (item.Status)
+                            {
+                                case RentACarApp.Models.RentalStatus.Pending:
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Bekliyor</span>
+                                    break;
+                                case RentACarApp.Models.RentalStatus.Approved:
+                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Onaylandı</span>
+                                    break;
+                                case RentACarApp.Models.RentalStatus.Rejected:
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Reddedildi</span>
+                                    break;
+                                case RentACarApp.Models.RentalStatus.Completed:
+                                    <span class="badge bg-secondary"><i class="bi bi-flag"></i> Tamamlandı</span>
+                                    break;
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (item.Status == RentACarApp.Models.RentalStatus.Pending)
+                            {
+                                <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success" title="Onayla"><i class="bi bi-check-lg"></i></button>
+                                </form>
+                                <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Reddet"><i class="bi bi-x-lg"></i></button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
